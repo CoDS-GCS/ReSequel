@@ -138,3 +138,7 @@ To run the full pipeline end to end:
 ```bash
 ./runAll.sh
 ```
+
+## License
+
+Copyright 2026 Concordia Data Systems (CoDS) Lab, Concordia University, and the authors. Licensed under the [Apache License 2.0](LICENSE).
