@@ -1,6 +1,12 @@
 # ReSequel: Robust LLM-assisted Query Rewriting and Optimization using Templatization and Sampling
 
-**Overview:** ReSequel is an outer optimization layer on top of existing DBMSs that rewrites SQL queries using large language models. We leverage catalog and statistical metadata to infer template-specific rewriting rules that guide the LLM toward effective query transformations. We generate, verify for correctness on sampled data, and rank rewritten query variants to ensure both result accuracy and runtime improvements. ReSequel yields workload-level speedups of up to 16× over native DBMSs and 22× over LLM-based systems, with individual queries exceeding 600×, across eight benchmarks (JOB, TPC-H, Stats, Stats-CEB, Public BI, IMDB, DSB, StackOverflow) and three DBMSs (PostgreSQL, MySQL, DuckDB).
+ReSequel rewrites SQL queries with LLMs so that they run faster on an existing DBMS. It infers rewriting rules for each query template from catalog and statistical metadata. It then verifies the rewritten queries on sampled data and selects the fastest one.
+
+**Paper:** [ReSequel: Robust LLM-assisted Query Rewriting and Optimization using Templatization and Sampling](https://www.vldb.org/pvldb/vol19/p2880-fathollahzadeh.pdf), PVLDB 19(10), 2026. [arXiv](https://arxiv.org/abs/2606.20853)
+
+**Main result:** Workload-level speedups of up to 16× over native DBMSs and 22× over LLM-based systems, with individual queries exceeding 600×. The evaluation covers eight benchmarks (JOB, TPC-H, Stats, Stats-CEB, Public BI, IMDB, DSB, StackOverflow) and three DBMSs (PostgreSQL, MySQL, DuckDB).
+
+[Reproduce the results](#reproduce-guide) | [Run everything](#quick-start-run-everything) | [Citation](#citation)
 
 <img src="images/ReSequel-Arch.png" alt="ReSequel System Architecture" width="700">
 
@@ -137,6 +143,23 @@ To run the full pipeline end to end:
 
 ```bash
 ./runAll.sh
+```
+
+## Citation
+
+If you use this work, please cite:
+
+```bibtex
+@article{resequel,
+  author  = {Saeed Fathollahzadeh and Essam Mansour and Matthias Boehm},
+  title   = {ReSequel: Robust LLM-assisted Query Rewriting and Optimization using Templatization and Sampling},
+  journal = {Proc. VLDB Endow.},
+  volume  = {19},
+  number  = {10},
+  pages   = {2880--2893},
+  year    = {2026},
+  url     = {https://www.vldb.org/pvldb/vol19/p2880-fathollahzadeh.pdf}
+}
 ```
 
 ## License
